@@ -78,6 +78,13 @@ func peek() -> Dictionary:
 	return await _request(runtime_url + PEEK_PATH, PackedStringArray(), HTTPClient.METHOD_GET, "")
 
 
+## POST 8080 /command: a gameplay request. EngAIn's gateway decides (AP rules, Test Bench values);
+## an accepted command runs at the next tick boundary. Returns {code, body}.
+func command(body: Dictionary) -> Dictionary:
+	return await _request(runtime_url + "/command", PackedStringArray(["Content-Type: application/json"]),
+		HTTPClient.METHOD_POST, JSON.stringify(body))
+
+
 ## Candidate (8765 /load_scene?catalog_id=) -> signed activation against the stamp 8080 shows now.
 ## Returns {code, body}; on 200 the new load is presented and reported.
 func activate_candidate(catalog_id: String) -> Dictionary:

@@ -1,6 +1,6 @@
 # godotnew (EngAIn Chapter Selector) — Current State
 
-Last updated: 2026-11-25. Branch `main`, all work pushed (see `git log -1`). Development paused for the manuscript rewrite.
+Last updated: 2026-12-15 (gameplay arena added; see EngAIn docs/gameplay/GAMEPLAY_AUTHORING_BLUEPRINT.md §14.2). Branch `main`; everything up to H04b is pushed, the arena is not committed yet.
 Godot 4.6.1, GL Compatibility. Entry scene: `res://main.tscn`. EngAIn: `~/Desktop/burdens_of_a_forgotten_past/EngAIn` (see its `docs/continuity/`).
 Push: origin is HTTPS without stored credentials — use `git push git@github.com:SmokesBowls/godotnew.git main`.
 
@@ -15,6 +15,7 @@ Push: origin is HTTPS without stored credentials — use `git push git@github.co
 | Live apply executor + surface consumer (byte-identical donor ports) | `trixel_proof/trixel32d_apply_executor/godot/*.gd`, `trixel_proof/trixel32d_passive/godot/*.gd` | H01 `0f9eafc` |
 | Buttons: Activate in runtime (DRAFT), Extract chapter, Open World Environment; Construct reference stage (PROVISIONAL TEST) only when launched by the H03 harness | `main.gd` (`_on_activate_pressed`, `_on_extract_pressed`, `open_world`/`close_world`, `_on_stage_pressed`) | H01, H02 `509dfd4`, H04b, H03 `341cc70` |
 | World environment (Layer 2, separate): environment, light, camera rig + fly camera, Surfaces, Actors; hydrates runtime `bridge_entities` for the current stamp | `world_environment.tscn`, `world_environment.gd` (`open`, `refresh`, `hydrate`, `handle_movement`, `handle_mouse_look`) | H04b `a2c4bd4` |
+| Gameplay arena: floor + collision, player + two enemies, HP/STAM/MP/TP from the snapshot, attack / end turn / signed reset / act as; `command()` = POST /command | `arena/arena.tscn`, `arena/arena.gd`, `scripts/EngAInRuntimeLink.gd::command`, `tests/arena_check.py` | 2026-12-15 (uncommitted) |
 
 ## Launch
 

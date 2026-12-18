@@ -24,4 +24,10 @@ Screenshot: add --screenshot=<png> after --extract-check (needs a display).
 Fallback checks: python3 tests/s03a_check.py  (fixture 8765, synthetic data; exit 0 = pass)
 
 Not yet: terrain/environment, walkthrough, scene picker for chapters with several game scenes.
+
+Gameplay arena (res://arena/arena.tscn): one permanent test encounter. A flat floor, the player (Geralt, from the
+Codex profile) and two enemies; HP, STAM, MP and TP shown from EngAIn's snapshot; Attack, End turn, Reset encounter
+(signed re-activation), Next target, Act as. EngAIn's gateway and the loaded SheetSmith Test Bench decide every result.
+Launch from unified-codex-prototype: python3 integration/engain/arena.py run   (needs 8080 started with
+ENGAIN_SCENE_ACTIVATION_AUTH=1). Check: python3 tests/arena_check.py   (isolated runtime; exit 0 = pass).
 # godotnew
